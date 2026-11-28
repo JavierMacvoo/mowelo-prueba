@@ -229,6 +229,8 @@
   .home-actions{display:grid; grid-template-columns:1fr 1fr; gap:10px}
   .home-actions .pillbtn{padding:13px 10px}
   .themes{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .themes .theme-btn.extra{display:none}
+  .themes.show-all .theme-btn.extra{display:flex}
   .theme-btn{display:flex; align-items:center; gap:10px; text-align:left; background:var(--surface); border:1px solid var(--border);
     border-radius:14px; padding:12px; font-family:var(--font-body); cursor:pointer; color:var(--fg)}
   .theme-btn .ti{font-size:24px}
@@ -2471,8 +2473,24 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
         b.style.color = PASTEL[ui % PASTEL.length][1];
         b.innerHTML = '<span class="ti">' + u.icon + '</span><span><b>' + escapeHtml(u.titlePl) + '</b></span>';
         b.addEventListener('click', function(){ openTheme(u); });
+        if (ui >= 8) b.classList.add('extra');
         tBox.appendChild(b);
       });
+      var all = lessons().temas || [];
+      if (all.length > 8){
+        var tog = document.createElement('button');
+        tog.type = 'button';
+        tog.className = 'more-btn theme-more';
+        tog.style.gridColumn = '1 / -1';
+        var open = false;
+        var paint = function(){
+          tBox.classList.toggle('show-all', open);
+          tog.innerHTML = open ? '<span><b>Pokaż mniej ▲</b></span>' : '<span><b>Więcej sytuacji (' + (all.length - 8) + ') ▼</b></span>';
+        };
+        tog.addEventListener('click', function(){ open = !open; paint(); });
+        paint();
+        tBox.appendChild(tog);
+      }
     }
   }
 
