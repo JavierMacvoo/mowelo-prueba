@@ -571,6 +571,7 @@
   .search-clear small{font-size:10.5px; font-weight:600; opacity:.85}
 
   /* ===== Juegos ===== */
+  .quiz-ask{font-size:14px; color:var(--fg); text-align:center; margin:2px 0}
   .gamebar{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px}
   .gamebar button{display:flex; flex-direction:column; align-items:center; gap:2px; border:2px solid var(--border); background:var(--surface); color:var(--fg); border-radius:14px; padding:8px 2px; font-family:var(--font-body); font-size:12px; font-weight:700; cursor:pointer}
   .gamebar button span{font-size:20px}
@@ -830,6 +831,7 @@
     <button type="button" class="quiz-prev-btn" id="quiz-prev-btn" hidden>↺ <span class="bi-pl">Zobacz poprzednie</span></button>
     <div class="quiz-q" id="quiz-q"></div>
     <div class="quiz-q-trans" id="quiz-q-trans" hidden></div>
+    <div class="quiz-ask" id="quiz-ask"></div>
     <div class="quiz-opts" id="quiz-opts"></div>
     <div class="learned" id="learned-box" hidden>
       <p><b>🎉 Już umiesz to słowo?</b><br><small>Odpowiedziałeś poprawnie 3 razy z rzędu. Usunąć ją z ulubionych?</small></p>
@@ -1033,22 +1035,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
       if (have() || tries > 15){ clearInterval(t); cb(); }
     }, 100);
   }
-  var speechPrimed = false, primeBusy = 0;
-  function primeSpeech(){
-    if (speechPrimed || !('speechSynthesis' in window)) return;
-    speechPrimed = true;
-    // Despertamos el motor de voz con tres frases en silencio (una por idioma) para que la primera palabra real suene bien
-    ['en-US', 'es-ES', 'pl-PL'].forEach(function(l){
-      try{
-        var pr = new SpeechSynthesisUtterance(' ');
-        pr.lang = l;
-        pr.volume = 0;
-        var v = pickVoice(l);
-        if (v) pr.voice = v;
-        window.speechSynthesis.speak(pr);
-      }catch(e){ /* ignore */ }
-    });
-  }
+  var speechPrimed = false, primeBusy = 0, speechWarmed = {};
+  function primeSpeech(){ /* ya no hace nada: el calentamiento se hace dentro del primer toque real */ }
   function whenQuiet(cb){
     var tries = 0;
     if (primeBusy <= 0){ cb(); return; }
@@ -1072,8 +1060,11 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
       // IMPORTANTE: en el iPhone el sonido solo se permite si se pide en el mismo instante del toque,
       // así que hablamos YA (sin esperas). Si las voces aún no han cargado, usamos el idioma y listo.
       var ss = window.speechSynthesis;
-      try{ if (ss.speaking || ss.pending) ss.cancel(); }catch(e0){}
-      try{ if (typeof ss.resume === 'function') ss.resume(); }catch(e1){}
+      var firstTime = !speechWarmed[lang || 'en-US'];
+      if (!firstTime){
+        try{ if (ss.speaking || ss.pending) ss.cancel(); }catch(e0){}
+        try{ if (typeof ss.resume === 'function') ss.resume(); }catch(e1){}
+      }
       var u = new SpeechSynthesisUtterance(text);
       u.lang = lang || 'en-US';
       var v = pickVoice(u.lang);
@@ -1082,10 +1073,21 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
       u.rate = 0.92;
       u.onerror = function(ev){
         if (ev && (ev.error === 'canceled' || ev.error === 'interrupted')) return;
-        toast('Nie udało się odtworzyć głosu', 'No se pudo reproducir el audio');
+        toast('Nie udało się odtworzyć głosu');
       };
+      if (firstTime){
+        // Primera vez en cada idioma: el iPhone tarda en despertar esa voz y se come el principio de la palabra.
+        // Metemos antes una palabra muda (volumen 0) en la misma cola, para que "calienten" ella y no la tuya.
+        speechWarmed[lang || 'en-US'] = true;
+        try{
+          var w = new SpeechSynthesisUtterance('hmm');
+          w.volume = 0; w.rate = 2; w.lang = u.lang;
+          if (v) w.voice = v;
+          ss.speak(w);
+        }catch(e5){}
+      }
       ss.speak(u);
-    }catch(e){ toast('Nie udało się odtworzyć głosu', 'No se pudo reproducir el audio'); }
+    }catch(e){ toast('Nie udało się odtworzyć głosu'); }
   }
 
   function copyText(text){
@@ -1931,6 +1933,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
     qs.innerHTML = STAR_SVG;
     qs.addEventListener('click', function(){ qs.classList.toggle('active', toggleFav(it)); });
     quizQ.appendChild(qs);
+    document.getElementById('quiz-ask').innerHTML = '👇 Wybierz tłumaczenie ' + (qzLang === 'es' ? '<b>po hiszpańsku 🇪🇸</b>' : '<b>po angielsku 🇬🇧</b>');
     quizQTrans.hidden = true;
     quizQTrans.innerHTML = '';
     var qLineEn = document.createElement('div');
