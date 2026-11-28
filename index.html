@@ -3033,7 +3033,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
         var at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d, cfg.h, cfg.m, 0, 0);
         if (at.getTime() <= now.getTime() + 30000) continue;
         if (d === 0 && doneToday) continue;
-        list.push({ id: 9001 + d, title: 'Mówelo', body: reminderBody(d), schedule: { at: at, allowWhileIdle: true } });
+        list.push({ id: 9001 + d, title: 'Mówelo', body: reminderBody(d), schedule: { at: at, allowWhileIdle: true }, isExactNotification: false });
       }
       if (list.length) return NLN.schedule({ notifications: list });
     }).catch(function(){});
