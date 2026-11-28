@@ -510,7 +510,7 @@
   .quiz-star{display:inline-flex; vertical-align:middle; margin-left:10px; width:40px; height:40px; border-radius:50%; background:#142d43; color:#fff; border:none; align-items:center; justify-content:center; cursor:pointer}
   .quiz-star.active{color:#f2c46d}
   .quiz-star.active svg{fill:currentColor}
-  .learned{background:#e1f5ee; color:#085041; border-radius:16px; padding:14px; margin-top:12px}
+  .learned{background:#e1f5ee; color:#085041; border-radius:16px; padding:14px; margin-top:8px}
   .learned p{margin:0 0 10px; font-size:15px}
   .learned small{font-size:12.5px; font-weight:500}
   .learned-row{display:grid; grid-template-columns:1fr 1fr; gap:10px}
@@ -679,6 +679,18 @@
   nav.tabs button.active{background:#ffe08a; border-color:#ffe08a; color:#142d43; box-shadow:0 3px 0 #c9a227; transform:translateY(-3px)}
   nav.tabs button.active .bi-pl{font-weight:900}
 
+  /* ===== Cabecera grande en Inicio ===== */
+  .brand .langs{display:none}
+  body.on-home .brand{flex-direction:column; text-align:center; gap:10px; padding:18px 18px 16px; border-radius:26px;
+    background:linear-gradient(160deg,#142d43 0%,#0b5d63 70%,#12857f 100%); box-shadow:0 10px 26px rgba(20,45,67,.28)}
+  body.on-home .brand img{width:88px; height:88px; border-radius:28px; box-shadow:0 8px 22px rgba(0,0,0,.35)}
+  body.on-home .brand .word{font-size:30px; letter-spacing:.18em; margin-top:2px}
+  body.on-home .brand .sub{font-size:15px; margin:2px 0 0; color:#bdece5; font-weight:600}
+  body.on-home .brand .langs{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:8px}
+  body.on-home .brand .langs span{background:rgba(255,255,255,.14); color:#fff; border-radius:999px; padding:6px 12px; font-size:13px; font-weight:700}
+  body.on-home .info-btn{top:12px; right:12px}
+  body.on-home .home-hello{padding:14px 4px 0; text-align:center}
+
   /* ===== Compatibilidad iPhone y Android ===== */
   *{-webkit-tap-highlight-color:transparent}
   button, a, summary, [role="button"]{touch-action:manipulation}
@@ -698,9 +710,10 @@
 
   <div class="brand" style="position:relative">
     <img src="logo-cabecera.png" width="56" height="56" alt="Mówelo" style="border-radius:14px;display:block">
-    <div>
+    <div class="brand-text">
       <div class="word"><b>Mówelo</b></div>
-      <p class="sub">Twój słownik · Polski · English · Español</p>
+      <p class="sub">Twój słownik</p>
+      <div class="langs"><span>🇵🇱 Polski</span><span>🇬🇧 English</span><span>🇪🇸 Español</span></div>
     </div>
     <button type="button" class="info-btn" id="about-btn" aria-label="Información y licencias">i</button>
   </div>
@@ -1204,6 +1217,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
       Object.keys(views).forEach(function(k){ views[k].hidden = (k !== tab); });
       if (tab === 'vocab') ensureBrowser('vocab', 'Vocabulary');
       if (tab === 'sentences') ensureBrowser('sentences', 'Sentences');
+      document.body.classList.toggle('on-home', tab === 'home');
       if (tab === 'home') renderHome();
       if (tab === 'quiz'){ if ((qz.mode === 'review' || qz.mode === 'favs') && !reviewStarting){ qz.mode = 'normal'; qz.pool = []; } reviewStarting = false; initQuiz(); }
     });
@@ -2376,6 +2390,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
     if (b) b.click();
   }
   function showView(name){
+    document.body.classList.remove('on-home');
     Object.keys(views).forEach(function(k){ views[k].hidden = (k !== name); });
     window.scrollTo(0, 0);
   }
@@ -2828,6 +2843,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
     document.getElementById('about-close').addEventListener('click', function(){ sheet.hidden = true; });
     sheet.addEventListener('click', function(e){ if (e.target === sheet) sheet.hidden = true; });
   })();
+  document.body.classList.add('on-home');
   renderHome();
   // al reabrir la app, recuperamos también la pronunciación de la última palabra (sin contarla en el objetivo diario)
   (function(){
