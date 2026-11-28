@@ -588,6 +588,11 @@
   .g-play:active{transform:scale(.98)}
   .g-reveal{background:#fff; border-radius:14px; padding:10px 14px; font-size:15px; text-align:center; color:var(--fg)}
   .g-reveal i{display:block; color:var(--accent); font-style:normal; font-size:13px; margin-top:2px}
+  .pair-list{display:flex; flex-direction:column; gap:8px}
+  .pair-row{display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:10px 12px}
+  .pair-row b{display:block; font-size:16px; color:var(--fg)}
+  .pair-row span{font-size:14.5px; color:var(--muted)}
+  .pair-row i{font-style:italic; color:var(--accent); font-size:13px; font-weight:600}
   .pairs{display:grid; grid-template-columns:1fr 1fr; gap:10px}
   .pairs .col{display:flex; flex-direction:column; gap:10px}
   .pair-btn{border:2px solid var(--border); background:var(--surface); color:var(--fg); border-radius:14px; padding:14px 8px; font-family:var(--font-body); font-size:15px; font-weight:700; cursor:pointer; min-height:52px}
@@ -2688,6 +2693,17 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
               matched++; bumpToday(); qSpeak(items[a._i]);
               if (matched === 5){
                 celebrate('🧩', 'Brawo! Wszystkie pary!', '', ['🧩', '⭐', '🎉']);
+                var lst = document.createElement('div'); lst.className = 'pair-list';
+                var lh = document.createElement('div'); lh.className = 'g-head'; lh.innerHTML = '🔊 Posłuchaj każdego słowa<small>Naciśnij głośnik, ile razy chcesz.</small>';
+                lst.appendChild(lh);
+                items.forEach(function(x){
+                  var r = document.createElement('div'); r.className = 'pair-row';
+                  r.innerHTML = '<div><b>' + escapeHtml(x.pl) + '</b><span>' + escapeHtml(qWord(x)) + (qPron(x) ? ' <i>' + escapeHtml(stripSl(qPron(x))) + '</i>' : '') + '</span></div>';
+                  var sp = document.createElement('button'); sp.type = 'button'; sp.className = 'v-round'; sp.style.cssText = 'background:#2f5fa8;margin:0;flex:none'; sp.setAttribute('aria-label', 'Posłuchaj'); sp.innerHTML = SPK_SVG;
+                  sp.addEventListener('click', function(){ qSpeak(x); });
+                  r.appendChild(sp); lst.appendChild(r);
+                });
+                area.appendChild(lst);
                 var again = document.createElement('button'); again.type = 'button'; again.className = 'more-btn'; again.innerHTML = '<span><b>Jeszcze raz 🔁</b></span>';
                 again.addEventListener('click', gamePairs); area.appendChild(again);
               }
