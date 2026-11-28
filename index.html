@@ -3095,6 +3095,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
   })();
   document.body.classList.add('on-home');
   renderHome();
+  // app instalada: quitamos la pantalla de arranque cuando todo está listo
+  (function(){ var SS = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.SplashScreen; if (SS && SS.hide) { setTimeout(function(){ SS.hide({ fadeOutDuration: 300 }); }, 250); } })();
   // al reabrir la app, recuperamos también la pronunciación de la última palabra (sin contarla en el objetivo diario)
   (function(){
     var order = ['pl', 'en', 'es'];
