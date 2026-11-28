@@ -980,6 +980,7 @@
         <button type="button" id="about-close" aria-label="Cerrar">&times;</button>
       </div>
       <div class="sheet-body">
+      <button type="button" class="pillbtn" id="show-welcome" style="margin-bottom:12px">👋 Pokaż powitanie ponownie</button>
       <label class="voice-opt"><input type="checkbox" id="opt-es-voice"> <span><b>Eksperyment:</b> czytaj hiszpański tym samym głosem co angielski</span></label>
       <span class="bi-pl">Słownik rozszerzony: WikDict (dane z Wiktionary przez DBnary), licencja Creative Commons BY-SA 4.0 — wikdict.com. Słownik angielsko-polski: FreeDict. Słownik hiszpański: Appleton's New Spanish Dictionary (1900, domena publiczna).</span>
       
@@ -2792,7 +2793,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
   // ===================== Powitanie przy pierwszym uruchomieniu =====================
   (function(){
     var KEY = 'mowelo-welcome-v1';
-    if (lsGet(KEY, false)) return;
+    var force = /[?&]welcome/.test(location.search);
+    if (!force && lsGet(KEY, false)) return;
     var box = document.getElementById('welcome');
     box.hidden = false;
     var slides = box.querySelectorAll('.w-slide'), dots = box.querySelectorAll('.w-dots i'), next = document.getElementById('w-next');
@@ -2827,6 +2829,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
     show(0);
   })();
 
+  document.getElementById('show-welcome').addEventListener('click', function(){
+    lsSet('mowelo-welcome-v1', false);
+    location.href = location.pathname + '?welcome';
+  });
   // opción de voz española experimental
   (function(){
     var cb = document.getElementById('opt-es-voice');
