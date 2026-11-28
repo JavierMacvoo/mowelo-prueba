@@ -769,7 +769,7 @@
     .quiz-opt.wrong{background:#f8e4e4}
     .quiz-lang button.active, .g-lang button.active, .pair-btn.sel{background:#e1f5ee}
   }
-  .card-actions .icon-btn.mic-in{background:var(--surface); color:var(--fg); border:1px solid var(--border)}
+  .card-actions .icon-btn.mic-in{background:#dbe7f0; color:#142d43; border:1px solid #b6cbdb}
   .card-actions .icon-btn.mic-in.rec, .icon-btn.mic-in.rec{background:#e53935 !important; color:#fff !important; animation:micpulse 1s ease-in-out infinite}
   @keyframes micpulse{50%{transform:scale(1.08)}}
 </style>
@@ -3091,11 +3091,25 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
       if (current){ try{ current.stop(); }catch(e){} }
       var rec = new SR();
       current = rec;
-      rec.lang = lang; rec.interimResults = false; rec.maxAlternatives = 1;
-      rec.onresult = function(ev){ done(ev.results[0][0].transcript); };
-      rec.onerror = function(ev){ fail(ev.error); };
-      rec.onend = function(){ if (current === rec) current = null; };
-      try{ rec.start(); }catch(e){ fail('err'); }
+      rec.lang = lang; rec.continuous = false; rec.interimResults = true; rec.maxAlternatives = 1;
+      var last = '', errName = '', finished = false, tmo = null;
+      var finish = function(){
+        if (finished) return;
+        finished = true;
+        clearTimeout(tmo);
+        if (current === rec) current = null;
+        if (last) done(last); else fail(errName || 'none');
+      };
+      rec.onresult = function(ev){
+        var t = '';
+        for (var i = ev.resultIndex; i < ev.results.length; i++) t += ev.results[i][0].transcript;
+        if (t) last = t;
+        if (ev.results[ev.results.length - 1].isFinal){ finish(); try{ rec.stop(); }catch(e){} }
+      };
+      rec.onerror = function(ev){ errName = ev.error || 'err'; };
+      rec.onend = finish;
+      tmo = setTimeout(function(){ try{ rec.stop(); }catch(e){} setTimeout(finish, 800); }, 8000);
+      try{ rec.start(); }catch(e){ errName = 'err'; finish(); }
     }
     Array.prototype.forEach.call(document.querySelectorAll('#view-translate .card'), function(card){
       var spk = card.querySelector('[data-spk-target]');
@@ -3109,7 +3123,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
       spk.parentNode.appendChild(btn);
       btn.addEventListener('click', function(){
         btn.classList.add('rec');
-        toast('Słucham… powiedz słowo 🎤');
+        toast('Słucham… powiedz słowo 🎤', null, 3000);
         listen(LANGS[key], function(text){
           btn.classList.remove('rec');
           text = String(text || '').trim().replace(/[.!?]+$/, '');
@@ -3119,7 +3133,12 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
           fields[key].dispatchEvent(new Event('input', { bubbles: true }));
         }, function(err){
           btn.classList.remove('rec');
-          toast((err === 'not-allowed' || err === 'service-not-allowed' || err === 'perm') ? 'Zezwól na mikrofon w ustawieniach' : 'Nie udało się. Spróbuj ponownie.');
+          var msg = 'Nie udało się. Spróbuj ponownie.';
+          if (err === 'not-allowed' || err === 'service-not-allowed' || err === 'perm') msg = 'Zezwól na mikrofon i włącz Dyktowanie w Ustawieniach telefonu (Klawiatura → Dyktowanie).';
+          else if (err === 'none' || err === 'no-speech') msg = 'Nic nie usłyszałem — powiedz słowo głośniej i spróbuj jeszcze raz.';
+          else if (err === 'network') msg = 'Brak internetu — rozpoznawanie mowy go potrzebuje.';
+          else if (err === 'aborted') return;
+          toast(msg, null, 4200);
         });
       });
     });
