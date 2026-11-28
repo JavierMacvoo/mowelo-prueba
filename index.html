@@ -665,6 +665,20 @@
   .welcome[data-s="2"] .w-next{color:#2b3a8f}
   .w-next:active{transform:scale(.97)}
 
+  /* ===== Barra de abajo: "dock" flotante con botones de verdad ===== */
+  body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+  nav.tabs{position:fixed; left:max(12px, env(safe-area-inset-left)); right:max(12px, env(safe-area-inset-right)); bottom:max(12px, env(safe-area-inset-bottom));
+    z-index:40; margin:0; border:none; border-radius:26px; padding:8px; background:#142d43;
+    display:grid; grid-template-columns:repeat(5,1fr); gap:6px; box-shadow:0 12px 32px rgba(20,45,67,.5), 0 0 0 1px rgba(255,255,255,.08) inset}
+  nav.tabs button{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:58px; padding:7px 2px;
+    background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.14); border-radius:18px; color:#fff; box-shadow:0 3px 0 rgba(0,0,0,.28); transition:transform .12s, background .2s}
+  nav.tabs button:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(0,0,0,.28)}
+  nav.tabs button .ic{padding:0; background:none !important; border-radius:0}
+  nav.tabs button .ic svg{width:24px; height:24px}
+  nav.tabs button .bi-pl{font-size:11.5px; font-weight:800; color:inherit}
+  nav.tabs button.active{background:#ffe08a; border-color:#ffe08a; color:#142d43; box-shadow:0 3px 0 #c9a227; transform:translateY(-3px)}
+  nav.tabs button.active .bi-pl{font-weight:900}
+
   /* ===== Compatibilidad iPhone y Android ===== */
   *{-webkit-tap-highlight-color:transparent}
   button, a, summary, [role="button"]{touch-action:manipulation}
