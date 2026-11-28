@@ -2745,7 +2745,15 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
         if (ans.map(function(t){ return t.w; }).join(' ') === words.join(' ')){
           done = true; bumpToday(); qSpeak(it);
           msg.hidden = false; msg.innerHTML = '✅ Świetnie!' + (qPron(it) ? '<i>' + escapeHtml(stripSl(qPron(it))) + '</i>' : '');
-          setTimeout(gameOrder, 2800);
+          row.hidden = true;
+          var rowOk = document.createElement('div'); rowOk.className = 'g-row';
+          var spk = document.createElement('button'); spk.type = 'button'; spk.className = 'g-play';
+          spk.innerHTML = '🔊 Posłuchaj zdania jeszcze raz';
+          spk.addEventListener('click', function(){ qSpeak(it); });
+          var nxt = document.createElement('button'); nxt.type = 'button'; nxt.className = 'more-btn';
+          nxt.innerHTML = '<span><b>Następne zdanie ›</b></span>';
+          nxt.addEventListener('click', gameOrder);
+          area.appendChild(spk); area.appendChild(nxt);
         } else {
           aEl.classList.add('bad'); msg.hidden = false; msg.textContent = '🔁 Prawie! Dotknij słowa, żeby je zdjąć, i spróbuj jeszcze raz.';
         }
