@@ -2498,9 +2498,22 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
     document.getElementById('theme-title').textContent = u.icon + ' ' + u.titlePl;
     var list = document.getElementById('theme-list');
     list.innerHTML = '';
-    u.items.forEach(function(it, i){
-      list.appendChild(rowEl({ n: i + 1, pl: it.pl, en: it.en, pron: it.pron, es: it.es, pronEs: it.pronEs }));
-    });
+    var shown = 0, PAGE = 20;
+    var more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'more-btn';
+    list.appendChild(more);
+    var renderMore = function(){
+      var slice = u.items.slice(shown, shown + PAGE);
+      slice.forEach(function(it, i){
+        list.insertBefore(rowEl({ n: shown + i + 1, pl: it.pl, en: it.en, pron: it.pron, es: it.es, pronEs: it.pronEs }), more);
+      });
+      shown += slice.length;
+      more.hidden = shown >= u.items.length;
+      more.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span><b>Pokaż więcej</b><small>Zostało jeszcze ' + (u.items.length - shown) + '</small></span>';
+    };
+    more.addEventListener('click', renderMore);
+    renderMore();
     showView('theme');
   }
 

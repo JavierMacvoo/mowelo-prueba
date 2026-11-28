@@ -461,6 +461,278 @@ window.__LESSONS__.temas = [
     "pron": "/łer ken aj rent a kar/",
     "es": "¿Dónde puedo alquilar un coche?",
     "pronEs": "dónde puedo alkilar un kocze"
+   },
+   {
+    "n": 23,
+    "en": "I want to go to this address.",
+    "pl": "Chcę jechać pod ten adres.",
+    "pron": "/aj łant tuu goł tuu dys Edres/",
+    "es": "Quiero ir a esta dirección.",
+    "pronEs": "kiero ir a esta direksión"
+   },
+   {
+    "n": 24,
+    "en": "I want to go to the centre.",
+    "pl": "Chcę jechać do centrum.",
+    "pron": "/aj łant tuu goł tuu da SEnter/",
+    "es": "Quiero ir al centro.",
+    "pronEs": "kiero ir al sentro"
+   },
+   {
+    "n": 25,
+    "en": "I want to go to the station.",
+    "pl": "Chcę jechać na dworzec.",
+    "pron": "/aj łant tuu goł tuu da STEJszen/",
+    "es": "Quiero ir a la estación.",
+    "pronEs": "kiero ir a la estasión"
+   },
+   {
+    "n": 26,
+    "en": "I want to go to the airport.",
+    "pl": "Chcę jechać na lotnisko.",
+    "pron": "/aj łant tuu goł tuu da ERport/",
+    "es": "Quiero ir al aeropuerto.",
+    "pronEs": "kiero ir al aeropuerto"
+   },
+   {
+    "n": 27,
+    "en": "I want to go to this hotel.",
+    "pl": "Chcę jechać do tego hotelu.",
+    "pron": "/aj łant tuu goł tuu dys hołTEL/",
+    "es": "Quiero ir a este hotel.",
+    "pronEs": "kiero ir a este otel"
+   },
+   {
+    "n": 28,
+    "en": "I want to go to the beach.",
+    "pl": "Chcę jechać na plażę.",
+    "pron": "/aj łant tuu goł tuu da biicz/",
+    "es": "Quiero ir a la playa.",
+    "pronEs": "kiero ir a la plaja"
+   },
+   {
+    "n": 29,
+    "en": "Do you know how I can get to this address?",
+    "pl": "Czy wie pan, jak dojechać pod ten adres?",
+    "pron": "/duu juu noł hał aj ken get tuu dys Edres/",
+    "es": "¿Sabe cómo puedo llegar a esta dirección?",
+    "pronEs": "sabe kómo puedo jegar a esta direksión"
+   },
+   {
+    "n": 30,
+    "en": "Do you know how I can get to this place?",
+    "pl": "Czy wie pan, jak dojść do tego miejsca?",
+    "pron": "/duu juu noł hał aj ken get tuu dys plejs/",
+    "es": "¿Sabe cómo puedo llegar a este sitio?",
+    "pronEs": "sabe kómo puedo jegar a este sitio"
+   },
+   {
+    "n": 31,
+    "en": "How can I get to the airport?",
+    "pl": "Jak mogę dojechać na lotnisko?",
+    "pron": "/hał ken aj get tuu da ERport/",
+    "es": "¿Cómo puedo llegar al aeropuerto?",
+    "pronEs": "kómo puedo jegar al aeropuerto"
+   },
+   {
+    "n": 32,
+    "en": "How can I get to the station?",
+    "pl": "Jak mogę dojechać do dworca?",
+    "pron": "/hał ken aj get tuu da STEJszen/",
+    "es": "¿Cómo puedo llegar a la estación?",
+    "pronEs": "kómo puedo jegar a la estasión"
+   },
+   {
+    "n": 33,
+    "en": "How can I get to the centre?",
+    "pl": "Jak mogę dojechać do centrum?",
+    "pron": "/hał ken aj get tuu da SEnter/",
+    "es": "¿Cómo puedo llegar al centro?",
+    "pronEs": "kómo puedo jegar al sentro"
+   },
+   {
+    "n": 34,
+    "en": "Which bus goes to the centre?",
+    "pl": "Który autobus jedzie do centrum?",
+    "pron": "/łycz bas gołz tuu da SEnter/",
+    "es": "¿Qué autobús va al centro?",
+    "pronEs": "ké autobús ba al sentro"
+   },
+   {
+    "n": 35,
+    "en": "Does this bus go to the airport?",
+    "pl": "Czy ten autobus jedzie na lotnisko?",
+    "pron": "/daz dys bas goł tuu da ERport/",
+    "es": "¿Este autobús va al aeropuerto?",
+    "pronEs": "este autobús ba al aeropuerto"
+   },
+   {
+    "n": 36,
+    "en": "Where is the bus stop?",
+    "pl": "Gdzie jest przystanek autobusowy?",
+    "pron": "/łer yz da bas stap/",
+    "es": "¿Dónde está la parada de autobús?",
+    "pronEs": "dónde está la parada de autobús"
+   },
+   {
+    "n": 37,
+    "en": "Where is the railway station?",
+    "pl": "Gdzie jest dworzec kolejowy?",
+    "pron": "/łer yz da REJLłej STEJszen/",
+    "es": "¿Dónde está la estación de tren?",
+    "pronEs": "dónde está la estasión de tren"
+   },
+   {
+    "n": 38,
+    "en": "Where is the bus station?",
+    "pl": "Gdzie jest dworzec autobusowy?",
+    "pron": "/łer yz da bas STEJszen/",
+    "es": "¿Dónde está la estación de autobuses?",
+    "pronEs": "dónde está la estasión de autobuses"
+   },
+   {
+    "n": 39,
+    "en": "Where is the metro?",
+    "pl": "Gdzie jest metro?",
+    "pron": "/łer yz da MEtroł/",
+    "es": "¿Dónde está el metro?",
+    "pronEs": "dónde está el metro"
+   },
+   {
+    "n": 40,
+    "en": "How often do the buses run?",
+    "pl": "Jak często jeżdżą autobusy?",
+    "pron": "/hał Ofen duu da BAsyz ran/",
+    "es": "¿Cada cuánto pasan los autobuses?",
+    "pronEs": "kada kuánto pasan los autobuses"
+   },
+   {
+    "n": 41,
+    "en": "What time is the next bus?",
+    "pl": "O której jest następny autobus?",
+    "pron": "/łat tajm yz da nekst bas/",
+    "es": "¿A qué hora sale el próximo autobús?",
+    "pronEs": "a ké ora sale el próksimo autobús"
+   },
+   {
+    "n": 42,
+    "en": "What time is the last train?",
+    "pl": "O której jest ostatni pociąg?",
+    "pron": "/łat tajm yz da lest trejn/",
+    "es": "¿A qué hora sale el último tren?",
+    "pronEs": "a ké ora sale el último tren"
+   },
+   {
+    "n": 43,
+    "en": "How much is the ticket?",
+    "pl": "Ile kosztuje bilet?",
+    "pron": "/hał macz yz da TYket/",
+    "es": "¿Cuánto cuesta el billete?",
+    "pronEs": "kuánto kuesta el bijete"
+   },
+   {
+    "n": 44,
+    "en": "One ticket, please.",
+    "pl": "Poproszę jeden bilet.",
+    "pron": "/łan TYket pliiz/",
+    "es": "Un billete, por favor.",
+    "pronEs": "un bijete por fabor"
+   },
+   {
+    "n": 45,
+    "en": "Two adult tickets and one child ticket, please.",
+    "pl": "Poproszę dwa bilety dla dorosłych i jeden dla dziecka.",
+    "pron": "/tuu eDALT TYkets end łan czajld TYket pliiz/",
+    "es": "Dos billetes de adulto y uno de niño, por favor.",
+    "pronEs": "dos bijetes de adulto j uno de nińo por fabor"
+   },
+   {
+    "n": 46,
+    "en": "Is there a discount for children?",
+    "pl": "Czy jest zniżka dla dzieci?",
+    "pron": "/yz der a dySKAŁNT for CZYLdren/",
+    "es": "¿Hay descuento para niños?",
+    "pronEs": "aj deskuento para nińos"
+   },
+   {
+    "n": 47,
+    "en": "Do I have to change?",
+    "pl": "Czy muszę się przesiadać?",
+    "pron": "/duu aj hew tuu czejndż/",
+    "es": "¿Tengo que hacer transbordo?",
+    "pronEs": "tengo ke aser transbordo"
+   },
+   {
+    "n": 48,
+    "en": "Where do I have to change?",
+    "pl": "Gdzie mam się przesiąść?",
+    "pron": "/łer duu aj hew tuu czejndż/",
+    "es": "¿Dónde tengo que hacer transbordo?",
+    "pronEs": "dónde tengo ke aser transbordo"
+   },
+   {
+    "n": 49,
+    "en": "Is it a direct train?",
+    "pl": "Czy to jest pociąg bezpośredni?",
+    "pron": "/yz yt a derEKT trejn/",
+    "es": "¿Es un tren directo?",
+    "pronEs": "es un tren direkto"
+   },
+   {
+    "n": 50,
+    "en": "Please let me know when we arrive.",
+    "pl": "Proszę mnie uprzedzić, kiedy dojedziemy.",
+    "pron": "/pliiz let mii noł łen łii erAJW/",
+    "es": "Avíseme cuando lleguemos, por favor.",
+    "pronEs": "abíseme kuando jegemos por fabor"
+   },
+   {
+    "n": 51,
+    "en": "Can I get off here?",
+    "pl": "Czy mogę tu wysiąść?",
+    "pron": "/ken aj get of hir/",
+    "es": "¿Puedo bajarme aquí?",
+    "pronEs": "puedo baharme akí"
+   },
+   {
+    "n": 52,
+    "en": "Please show me on the map where we are.",
+    "pl": "Proszę mi pokazać na mapie, gdzie jesteśmy.",
+    "pron": "/pliiz szoł mii an da mep łer łii ar/",
+    "es": "Enséñeme en el mapa dónde estamos, por favor.",
+    "pronEs": "enséńeme en el mapa dónde estamos por fabor"
+   },
+   {
+    "n": 53,
+    "en": "I have lost my ticket.",
+    "pl": "Zgubiłem bilet.",
+    "pron": "/aj hew lost maj TYket/",
+    "es": "He perdido el billete.",
+    "pronEs": "e perdido el bijete"
+   },
+   {
+    "n": 54,
+    "en": "Where is the left-luggage office?",
+    "pl": "Gdzie jest przechowalnia bagażu?",
+    "pron": "/łer yz da left LAgedż Ofys/",
+    "es": "¿Dónde está la consigna?",
+    "pronEs": "dónde está la konsigna"
+   },
+   {
+    "n": 55,
+    "en": "Can I rent a bicycle here?",
+    "pl": "Czy można tu wypożyczyć rower?",
+    "pron": "/ken aj rent a BAJsykl hir/",
+    "es": "¿Se puede alquilar una bicicleta aquí?",
+    "pronEs": "se puede alkilar una bisikleta akí"
+   },
+   {
+    "n": 56,
+    "en": "Could you write it down for me?",
+    "pl": "Czy może pan mi to zapisać?",
+    "pron": "/kud juu rajt yt dałn for mii/",
+    "es": "¿Puede escribírmelo?",
+    "pronEs": "puede eskribírmelo"
    }
   ]
  },
@@ -672,6 +944,558 @@ window.__LESSONS__.temas = [
     "pron": "/duu aj niid tuu mejk en ePOJNTment/",
     "es": "¿Tengo que pedir cita?",
     "pronEs": "tengo ke pedir sita"
+   },
+   {
+    "n": 26,
+    "en": "My whole body hurts.",
+    "pl": "Boli mnie całe ciało.",
+    "pron": "/maj hołl BAdi herts/",
+    "es": "Me duele todo el cuerpo.",
+    "pronEs": "me duele todo el kuerpo"
+   },
+   {
+    "n": 27,
+    "en": "Everything hurts.",
+    "pl": "Boli mnie wszystko.",
+    "pron": "/EWrithyng herts/",
+    "es": "Me duele todo.",
+    "pronEs": "me duele todo"
+   },
+   {
+    "n": 28,
+    "en": "My kidneys hurt.",
+    "pl": "Bolą mnie nerki.",
+    "pron": "/maj KYDniz hert/",
+    "es": "Me duelen los riñones.",
+    "pronEs": "me duelen los rińones"
+   },
+   {
+    "n": 29,
+    "en": "My back hurts.",
+    "pl": "Bolą mnie plecy.",
+    "pron": "/maj bek herts/",
+    "es": "Me duele la espalda.",
+    "pronEs": "me duele la espalda"
+   },
+   {
+    "n": 30,
+    "en": "My spine hurts.",
+    "pl": "Boli mnie kręgosłup.",
+    "pron": "/maj spajn herts/",
+    "es": "Me duele la columna.",
+    "pronEs": "me duele la kolumna"
+   },
+   {
+    "n": 31,
+    "en": "I have a pain in my chest.",
+    "pl": "Boli mnie w klatce piersiowej.",
+    "pron": "/aj hew a pejn yn maj czest/",
+    "es": "Me duele el pecho.",
+    "pronEs": "me duele el peczo"
+   },
+   {
+    "n": 32,
+    "en": "I have an earache.",
+    "pl": "Boli mnie ucho.",
+    "pron": "/aj hew en IErejk/",
+    "es": "Me duele el oído.",
+    "pronEs": "me duele el oído"
+   },
+   {
+    "n": 33,
+    "en": "My eyes hurt.",
+    "pl": "Bolą mnie oczy.",
+    "pron": "/maj ajz hert/",
+    "es": "Me duelen los ojos.",
+    "pronEs": "me duelen los ohos"
+   },
+   {
+    "n": 34,
+    "en": "My muscles hurt.",
+    "pl": "Bolą mnie mięśnie.",
+    "pron": "/maj MAselz hert/",
+    "es": "Me duelen los músculos.",
+    "pronEs": "me duelen los múskulos"
+   },
+   {
+    "n": 35,
+    "en": "My joints hurt.",
+    "pl": "Bolą mnie stawy.",
+    "pron": "/maj dżojnts hert/",
+    "es": "Me duelen las articulaciones.",
+    "pronEs": "me duelen las artikulasiones"
+   },
+   {
+    "n": 36,
+    "en": "My leg hurts.",
+    "pl": "Boli mnie noga.",
+    "pron": "/maj leg herts/",
+    "es": "Me duele la pierna.",
+    "pronEs": "me duele la pierna"
+   },
+   {
+    "n": 37,
+    "en": "My arm hurts.",
+    "pl": "Boli mnie ręka.",
+    "pron": "/maj arm herts/",
+    "es": "Me duele el brazo.",
+    "pronEs": "me duele el braso"
+   },
+   {
+    "n": 38,
+    "en": "My knee hurts.",
+    "pl": "Boli mnie kolano.",
+    "pron": "/maj nii herts/",
+    "es": "Me duele la rodilla.",
+    "pronEs": "me duele la rodija"
+   },
+   {
+    "n": 39,
+    "en": "It hurts when I swallow.",
+    "pl": "Boli mnie, kiedy przełykam.",
+    "pron": "/yt herts łen aj SŁAloł/",
+    "es": "Me duele al tragar.",
+    "pronEs": "me duele al tragar"
+   },
+   {
+    "n": 40,
+    "en": "I have a bad dry cough.",
+    "pl": "Mam silny suchy kaszel.",
+    "pron": "/aj hew a bed draj kaf/",
+    "es": "Tengo mucha tos seca.",
+    "pronEs": "tengo mucza tos seka"
+   },
+   {
+    "n": 41,
+    "en": "I have a cough with phlegm.",
+    "pl": "Mam kaszel z flegmą.",
+    "pron": "/aj hew a kaf łyd flem/",
+    "es": "Tengo tos con flemas.",
+    "pronEs": "tengo tos kon flemas"
+   },
+   {
+    "n": 42,
+    "en": "I have difficulty breathing.",
+    "pl": "Trudno mi oddychać.",
+    "pron": "/aj hew DYfekelti BRIIdyng/",
+    "es": "Me cuesta respirar.",
+    "pronEs": "me kuesta respirar"
+   },
+   {
+    "n": 43,
+    "en": "I'm short of breath.",
+    "pl": "Brakuje mi tchu.",
+    "pron": "/ajm szort aw breth/",
+    "es": "Me falta el aire.",
+    "pronEs": "me falta el aire"
+   },
+   {
+    "n": 44,
+    "en": "I feel sick.",
+    "pl": "Mam mdłości.",
+    "pron": "/aj fiil syk/",
+    "es": "Tengo náuseas.",
+    "pronEs": "tengo náuseas"
+   },
+   {
+    "n": 45,
+    "en": "I feel like vomiting.",
+    "pl": "Chce mi się wymiotować.",
+    "pron": "/aj fiil lajk WAmetyng/",
+    "es": "Tengo ganas de vomitar.",
+    "pronEs": "tengo ganas de bomitar"
+   },
+   {
+    "n": 46,
+    "en": "I have a stomach ache.",
+    "pl": "Mam ból brzucha.",
+    "pron": "/aj hew a STAmek ejk/",
+    "es": "Tengo dolor de barriga.",
+    "pronEs": "tengo dolor de barriga"
+   },
+   {
+    "n": 47,
+    "en": "I have a runny nose.",
+    "pl": "Mam katar.",
+    "pron": "/aj hew a RAni nołz/",
+    "es": "Tengo mocos en la nariz.",
+    "pronEs": "tengo mokos en la naris"
+   },
+   {
+    "n": 48,
+    "en": "I have a blocked nose.",
+    "pl": "Mam zatkany nos.",
+    "pron": "/aj hew a blakt nołz/",
+    "es": "Tengo la nariz taponada.",
+    "pronEs": "tengo la naris taponada"
+   },
+   {
+    "n": 49,
+    "en": "I have a urinary infection.",
+    "pl": "Mam infekcję dróg moczowych.",
+    "pron": "/aj hew a JEReneri ynFEKszen/",
+    "es": "Tengo una infección de orina.",
+    "pronEs": "tengo una infeksión de orina"
+   },
+   {
+    "n": 50,
+    "en": "It burns when I pass urine.",
+    "pl": "Piecze mnie przy oddawaniu moczu.",
+    "pron": "/yt bernz łen aj pes JERen/",
+    "es": "Me escuece al orinar.",
+    "pronEs": "me eskuese al orinar"
+   },
+   {
+    "n": 51,
+    "en": "I have itching.",
+    "pl": "Mam swędzenie.",
+    "pron": "/aj hew Yczyng/",
+    "es": "Tengo picores.",
+    "pronEs": "tengo pikores"
+   },
+   {
+    "n": 52,
+    "en": "I have a rash on my skin.",
+    "pl": "Mam wysypkę na skórze.",
+    "pron": "/aj hew a resz an maj skyn/",
+    "es": "Tengo un sarpullido en la piel.",
+    "pronEs": "tengo un sarpujido en la piel"
+   },
+   {
+    "n": 53,
+    "en": "I can't sleep.",
+    "pl": "Nie mogę spać.",
+    "pron": "/aj kent sliip/",
+    "es": "No puedo dormir.",
+    "pronEs": "no puedo dormir"
+   },
+   {
+    "n": 54,
+    "en": "I have great difficulty falling asleep.",
+    "pl": "Mam duże problemy z zaśnięciem.",
+    "pron": "/aj hew grejt DYfekelti FAlyng eSLIIP/",
+    "es": "Me cuesta mucho dormir.",
+    "pronEs": "me kuesta muczo dormir"
+   },
+   {
+    "n": 55,
+    "en": "I have cold sweats.",
+    "pl": "Mam zimne poty.",
+    "pron": "/aj hew kołld słets/",
+    "es": "Tengo sudores fríos.",
+    "pronEs": "tengo sudores fríos"
+   },
+   {
+    "n": 56,
+    "en": "I have the chills.",
+    "pl": "Mam dreszcze.",
+    "pron": "/aj hew da czylz/",
+    "es": "Tengo escalofríos.",
+    "pronEs": "tengo eskalofríos"
+   },
+   {
+    "n": 57,
+    "en": "I have a high fever.",
+    "pl": "Mam wysoką gorączkę.",
+    "pron": "/aj hew a haj FIIwer/",
+    "es": "Tengo mucha fiebre.",
+    "pronEs": "tengo mucza fiebre"
+   },
+   {
+    "n": 58,
+    "en": "I have the flu.",
+    "pl": "Mam grypę.",
+    "pron": "/aj hew da fluu/",
+    "es": "Tengo la gripe.",
+    "pronEs": "tengo la gripe"
+   },
+   {
+    "n": 59,
+    "en": "I have a cold.",
+    "pl": "Jestem przeziębiony.",
+    "pron": "/aj hew a kołld/",
+    "es": "Estoy resfriado.",
+    "pronEs": "estoj resfriado"
+   },
+   {
+    "n": 60,
+    "en": "I have heartburn.",
+    "pl": "Mam zgagę.",
+    "pron": "/aj hew HARTbern/",
+    "es": "Tengo ardor de estómago.",
+    "pronEs": "tengo ardor de estómago"
+   },
+   {
+    "n": 61,
+    "en": "I'm constipated.",
+    "pl": "Mam zaparcie.",
+    "pron": "/ajm KANstepejted/",
+    "es": "Estoy estreñido.",
+    "pronEs": "estoj estreńido"
+   },
+   {
+    "n": 62,
+    "en": "I have high blood pressure.",
+    "pl": "Mam wysokie ciśnienie.",
+    "pron": "/aj hew haj blad PREszer/",
+    "es": "Tengo la tensión alta.",
+    "pronEs": "tengo la tensión alta"
+   },
+   {
+    "n": 63,
+    "en": "I have low blood pressure.",
+    "pl": "Mam niskie ciśnienie.",
+    "pron": "/aj hew loł blad PREszer/",
+    "es": "Tengo la tensión baja.",
+    "pronEs": "tengo la tensión baha"
+   },
+   {
+    "n": 64,
+    "en": "My heart is pounding.",
+    "pl": "Serce mi mocno bije.",
+    "pron": "/maj hart yz PAŁNdyng/",
+    "es": "Me late el corazón muy fuerte.",
+    "pronEs": "me late el korasón muj fuerte"
+   },
+   {
+    "n": 65,
+    "en": "I feel pressure in my chest.",
+    "pl": "Czuję ucisk w klatce piersiowej.",
+    "pron": "/aj fiil PREszer yn maj czest/",
+    "es": "Siento presión en el pecho.",
+    "pronEs": "siento presión en el peczo"
+   },
+   {
+    "n": 66,
+    "en": "I feel very weak.",
+    "pl": "Jestem bardzo osłabiony.",
+    "pron": "/aj fiil WEri łiik/",
+    "es": "Me siento muy débil.",
+    "pronEs": "me siento muj débil"
+   },
+   {
+    "n": 67,
+    "en": "I'm very tired.",
+    "pl": "Jestem bardzo zmęczony.",
+    "pron": "/ajm WEri TAJerd/",
+    "es": "Estoy muy cansado.",
+    "pronEs": "estoj muj kansado"
+   },
+   {
+    "n": 68,
+    "en": "I have no appetite.",
+    "pl": "Nie mam apetytu.",
+    "pron": "/aj hew noł Epetajt/",
+    "es": "No tengo apetito.",
+    "pronEs": "no tengo apetito"
+   },
+   {
+    "n": 69,
+    "en": "I have a nosebleed.",
+    "pl": "Mam krwotok z nosa.",
+    "pron": "/aj hew a NOŁZbliid/",
+    "es": "Me sangra la nariz.",
+    "pronEs": "me sangra la naris"
+   },
+   {
+    "n": 70,
+    "en": "I have sprained my ankle.",
+    "pl": "Skręciłem kostkę.",
+    "pron": "/aj hew sprejnd maj ENkl/",
+    "es": "Me he torcido el tobillo.",
+    "pronEs": "me e torsido el tobijo"
+   },
+   {
+    "n": 71,
+    "en": "I have broken my arm.",
+    "pl": "Złamałem rękę.",
+    "pron": "/aj hew BROŁken maj arm/",
+    "es": "Me he roto el brazo.",
+    "pronEs": "me e roto el braso"
+   },
+   {
+    "n": 72,
+    "en": "I have cut myself.",
+    "pl": "Skaleczyłem się.",
+    "pron": "/aj hew kat majSELF/",
+    "es": "Me he cortado.",
+    "pronEs": "me e kortado"
+   },
+   {
+    "n": 73,
+    "en": "I have burned myself.",
+    "pl": "Oparzyłem się.",
+    "pron": "/aj hew bernd majSELF/",
+    "es": "Me he quemado.",
+    "pronEs": "me e kemado"
+   },
+   {
+    "n": 74,
+    "en": "A mosquito has bitten me.",
+    "pl": "Ugryzł mnie komar.",
+    "pron": "/a meSKIItoł hez BYten mii/",
+    "es": "Me ha picado un mosquito.",
+    "pronEs": "me a pikado un moskito"
+   },
+   {
+    "n": 75,
+    "en": "A wasp has stung me.",
+    "pl": "Użądliła mnie osa.",
+    "pron": "/a łasp hez stang mii/",
+    "es": "Me ha picado una avispa.",
+    "pronEs": "me a pikado una abispa"
+   },
+   {
+    "n": 76,
+    "en": "I have an allergy.",
+    "pl": "Mam alergię.",
+    "pron": "/aj hew en Elerdżi/",
+    "es": "Tengo una alergia.",
+    "pronEs": "tengo una alerhia"
+   },
+   {
+    "n": 77,
+    "en": "How long has this been going on?",
+    "pl": "Jak długo to trwa?",
+    "pron": "/hał long hez dys byn GOŁyng an/",
+    "es": "¿Cuánto tiempo lleva así?",
+    "pronEs": "kuánto tiempo jeba así"
+   },
+   {
+    "n": 78,
+    "en": "For a few days.",
+    "pl": "Od kilku dni.",
+    "pron": "/for a fjuu dejz/",
+    "es": "Desde hace unos días.",
+    "pronEs": "desde ase unos días"
+   },
+   {
+    "n": 79,
+    "en": "Since yesterday.",
+    "pl": "Od wczoraj.",
+    "pron": "/syns JEsterdej/",
+    "es": "Desde ayer.",
+    "pronEs": "desde ajer"
+   },
+   {
+    "n": 80,
+    "en": "For two weeks.",
+    "pl": "Od dwóch tygodni.",
+    "pron": "/for tuu łiiks/",
+    "es": "Desde hace dos semanas.",
+    "pronEs": "desde ase dos semanas"
+   },
+   {
+    "n": 81,
+    "en": "Is it serious?",
+    "pl": "Czy to jest groźne?",
+    "pron": "/yz yt SYries/",
+    "es": "¿Es grave?",
+    "pronEs": "es grabe"
+   },
+   {
+    "n": 82,
+    "en": "Is it contagious?",
+    "pl": "Czy to jest zaraźliwe?",
+    "pron": "/yz yt kenTEJdżes/",
+    "es": "¿Es contagioso?",
+    "pronEs": "es kontahioso"
+   },
+   {
+    "n": 83,
+    "en": "Do I have to stay in bed?",
+    "pl": "Czy muszę zostać w łóżku?",
+    "pron": "/duu aj hew tuu stej yn bed/",
+    "es": "¿Tengo que guardar reposo?",
+    "pronEs": "tengo ke guardar reposo"
+   },
+   {
+    "n": 84,
+    "en": "Can I drive?",
+    "pl": "Czy mogę prowadzić samochód?",
+    "pron": "/ken aj drajw/",
+    "es": "¿Puedo conducir?",
+    "pronEs": "puedo kondusir"
+   },
+   {
+    "n": 85,
+    "en": "Can I drink alcohol?",
+    "pl": "Czy mogę pić alkohol?",
+    "pron": "/ken aj drynk ELkehal/",
+    "es": "¿Puedo beber alcohol?",
+    "pronEs": "puedo beber alkool"
+   },
+   {
+    "n": 86,
+    "en": "I need a prescription.",
+    "pl": "Potrzebuję recepty.",
+    "pron": "/aj niid a preSKRYPszen/",
+    "es": "Necesito una receta.",
+    "pronEs": "nesesito una reseta"
+   },
+   {
+    "n": 87,
+    "en": "I need a blood test.",
+    "pl": "Potrzebuję badania krwi.",
+    "pron": "/aj niid a blad test/",
+    "es": "Necesito un análisis de sangre.",
+    "pronEs": "nesesito un análisis de sangre"
+   },
+   {
+    "n": 88,
+    "en": "I need an X-ray.",
+    "pl": "Potrzebuję zdjęcia rentgenowskiego.",
+    "pron": "/aj niid en eks rej/",
+    "es": "Necesito una radiografía.",
+    "pronEs": "nesesito una radiografía"
+   },
+   {
+    "n": 89,
+    "en": "Do I need a referral to a specialist?",
+    "pl": "Czy potrzebne jest skierowanie do specjalisty?",
+    "pron": "/duu aj niid a ryFERel tuu a SPEszelest/",
+    "es": "¿Necesito un volante para el especialista?",
+    "pronEs": "nesesito un bolante para el espesialista"
+   },
+   {
+    "n": 90,
+    "en": "I have health insurance.",
+    "pl": "Mam ubezpieczenie zdrowotne.",
+    "pron": "/aj hew helth ynSZUrens/",
+    "es": "Tengo seguro médico.",
+    "pronEs": "tengo seguro médiko"
+   },
+   {
+    "n": 91,
+    "en": "I have a European Health Insurance Card.",
+    "pl": "Mam europejską kartę ubezpieczenia zdrowotnego.",
+    "pron": "/aj hew a jurePIIen helth ynSZUrens kard/",
+    "es": "Tengo la tarjeta sanitaria europea.",
+    "pronEs": "tengo la tarheta sanitaria europea"
+   },
+   {
+    "n": 92,
+    "en": "Where is the health centre?",
+    "pl": "Gdzie jest przychodnia?",
+    "pron": "/łer yz da helth SEnter/",
+    "es": "¿Dónde está el centro de salud?",
+    "pronEs": "dónde está el sentro de salud"
+   },
+   {
+    "n": 93,
+    "en": "Could I have an interpreter?",
+    "pl": "Czy mogę dostać tłumacza?",
+    "pron": "/kud aj hew en ynTERpreter/",
+    "es": "¿Me pueden facilitar un intérprete?",
+    "pronEs": "me pueden fasilitar un intérprete"
+   },
+   {
+    "n": 94,
+    "en": "I don't understand. Please speak more slowly.",
+    "pl": "Nie rozumiem. Proszę mówić wolniej.",
+    "pron": "/aj dołnt anderSTEND pliiz spiik mor SLOŁli/",
+    "es": "No entiendo. Hable más despacio, por favor.",
+    "pronEs": "no entiendo able más despasio por fabor"
    }
   ]
  },
