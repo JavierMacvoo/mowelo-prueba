@@ -766,6 +766,9 @@
     .quiz-opt.wrong{background:#f8e4e4}
     .quiz-lang button.active, .g-lang button.active, .pair-btn.sel{background:#e1f5ee}
   }
+  .card-actions .icon-btn.mic-in{background:var(--surface); color:var(--fg); border:1px solid var(--border)}
+  .card-actions .icon-btn.mic-in.rec, .icon-btn.mic-in.rec{background:#e53935 !important; color:#fff !important; animation:micpulse 1s ease-in-out infinite}
+  @keyframes micpulse{50%{transform:scale(1.08)}}
 </style>
 
 <div class="wrap">
@@ -840,7 +843,7 @@
   <section class="view" id="view-translate" hidden>
     <details class="hint">
       <summary><b><span class="bi-pl">Jak używać</span></b></summary>
-      <span class="bi-pl">Wpisz dowolne słowo — tłumaczenie na pozostałe języki pojawi się automatycznie. Kosz czyści pole, a głośnik odtwarza wymowę.</span>
+      <span class="bi-pl">Wpisz dowolne słowo — tłumaczenie na pozostałe języki pojawi się automatycznie. Kosz czyści pole, a głośnik odtwarza wymowę. Możesz też nacisnąć mikrofon 🎤 i powiedzieć słowo zamiast je pisać.</span>
       
     </details>
     <div>
@@ -3065,6 +3068,58 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
     tm.addEventListener('change', function(){ if (cb.checked) apply(); else { var p2 = tm.value.split(':'); lsSet(REMIND_KEY, { on: false, h: parseInt(p2[0], 10), m: parseInt(p2[1], 10) }); } });
     scheduleReminders();
     document.addEventListener('visibilitychange', function(){ if (!document.hidden) scheduleReminders(); });
+  })();
+
+
+  // ---- dictar con la voz en el Traductor (micrófono junto a la papelera y el altavoz) ----
+  (function(){
+    if (!SR) return;
+    var MIC_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>';
+    var LANGS = { pl: 'pl-PL', en: 'en-US', es: 'es-ES' };
+    var current = null;
+    function listen(lang, done, fail){
+      if (NSR){
+        NSR.requestPermissions().then(function(p){
+          if (!p || p.speechRecognition !== 'granted'){ fail('perm'); return; }
+          return NSR.start({ language: lang, maxResults: 1, partialResults: false, popup: false }).then(function(r){ done(((r && r.matches) || [])[0] || ''); });
+        }).catch(function(){ fail('err'); });
+        return;
+      }
+      if (current){ try{ current.stop(); }catch(e){} }
+      var rec = new SR();
+      current = rec;
+      rec.lang = lang; rec.interimResults = false; rec.maxAlternatives = 1;
+      rec.onresult = function(ev){ done(ev.results[0][0].transcript); };
+      rec.onerror = function(ev){ fail(ev.error); };
+      rec.onend = function(){ if (current === rec) current = null; };
+      try{ rec.start(); }catch(e){ fail('err'); }
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('#view-translate .card'), function(card){
+      var spk = card.querySelector('[data-spk-target]');
+      if (!spk) return;
+      var key = spk.getAttribute('data-spk-target');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'icon-btn mic-in';
+      btn.setAttribute('aria-label', 'Powiedz słowo');
+      btn.innerHTML = MIC_SVG;
+      spk.parentNode.appendChild(btn);
+      btn.addEventListener('click', function(){
+        btn.classList.add('rec');
+        toast('Słucham… powiedz słowo 🎤');
+        listen(LANGS[key], function(text){
+          btn.classList.remove('rec');
+          text = String(text || '').trim().replace(/[.!?]+$/, '');
+          if (!text){ toast('Nic nie usłyszałem'); return; }
+          fields[key].value = text;
+          autosize(fields[key]);
+          fields[key].dispatchEvent(new Event('input', { bubbles: true }));
+        }, function(err){
+          btn.classList.remove('rec');
+          toast((err === 'not-allowed' || err === 'service-not-allowed' || err === 'perm') ? 'Zezwól na mikrofon w ustawieniach' : 'Nie udało się. Spróbuj ponownie.');
+        });
+      });
+    });
   })();
 
   // botón de papelera en las barras de búsqueda
