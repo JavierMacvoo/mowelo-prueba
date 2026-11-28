@@ -882,12 +882,12 @@
       <button type="button" class="active" data-game="quiz"><span>🎯</span>Quiz</button>
       <button type="button" data-game="listen"><span>🎧</span>Posłuchaj</button>
       <button type="button" data-game="pairs"><span>🧩</span>Pary</button>
-      <button type="button" data-game="order"><span>🔤</span>Zdania</button>
+      <button type="button" data-game="order"><span>🔤</span>Ułóż</button>
     </div>
     <div id="games-area" hidden></div>
     <details class="hint" id="quiz-help" open>
       <summary><b><span class="bi-pl">Jak to działa</span></b></summary>
-      <span class="bi-pl">Zobaczysz polskie słowo. Wybierz jego poprawne tłumaczenie spośród czterech odpowiedzi. Poniżej wybierasz, czy odpowiedzi mają być po angielsku, czy po hiszpańsku. Po odpowiedzi usłyszysz wymowę. Chcesz zobaczyć poprzednią odpowiedź? Naciśnij „Zobacz poprzednie”.</span>
+      <span class="bi-pl">Zobaczysz polskie słowo. Wybierz jego poprawne tłumaczenie spośród czterech odpowiedzi. Poniżej wybierasz, czy odpowiedzi mają być po angielsku, czy po hiszpańsku. Po odpowiedzi usłyszysz wymowę. Chcesz zobaczyć poprzednią odpowiedź? Naciśnij „Zobacz poprzednie”. Na samej górze możesz wybrać inne gry: Posłuchaj (słuchasz i wybierasz), Pary (łączysz słowa) i Ułóż (układasz zdanie).</span>
       
     </details>
     <div class="quiz-lang" id="quiz-lang">
@@ -2637,7 +2637,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
       opts = shuf(opts);
       area.innerHTML = '';
       area.appendChild(langBar(gameListen));
-      area.appendChild(head('🎧 Posłuchaj i wybierz', 'Wynik: ' + lScore + ' / ' + lTotal + ' · Co to znaczy po polsku?'));
+      area.appendChild(head('🎧 Posłuchaj i wybierz', 'Naciśnij przycisk z głośnikiem, posłuchaj słowa i wybierz jego znaczenie po polsku. Wynik: ' + lScore + ' / ' + lTotal));
       var play = document.createElement('button'); play.type = 'button'; play.className = 'g-play';
       play.innerHTML = '🔊 Naciśnij i posłuchaj';
       play.addEventListener('click', function(){ qSpeak(it); });
@@ -2671,7 +2671,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
       var sel = { l: null, r: null }, matched = 0;
       area.innerHTML = '';
       area.appendChild(langBar(gamePairs));
-      area.appendChild(head('🧩 Połącz pary', 'Dotknij polskiego słowa, a potem jego tłumaczenia'));
+      area.appendChild(head('🧩 Połącz pary', 'Dotknij słowa po polsku (z lewej), a potem jego tłumaczenia (z prawej). Dobra para zrobi się zielona.'));
       var grid = document.createElement('div'); grid.className = 'pairs';
       var cl = document.createElement('div'); cl.className = 'col';
       var cr = document.createElement('div'); cr.className = 'col';
