@@ -608,26 +608,76 @@
   .mic-res{font-size:12.5px; font-weight:700; margin-top:4px}
   .voice-opt{display:flex; gap:10px; align-items:flex-start; background:var(--surface-2); padding:10px; border-radius:12px; margin-bottom:12px; color:var(--fg); font-size:13px}
 
-  /* ===== Bienvenida ===== */
-  .welcome{position:fixed; inset:0; z-index:90; background:#142d43; display:flex; align-items:center; justify-content:center; padding:20px}
+  /* ===== Bienvenida (colorida) ===== */
+  .welcome{position:fixed; inset:0; z-index:90; display:flex; flex-direction:column; color:#fff; overflow:hidden;
+    padding:max(14px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+    background:linear-gradient(165deg,#142d43 0%,#0b5d63 55%,#00a39b 100%); transition:background .5s}
+  .welcome[data-s="1"]{background:linear-gradient(165deg,#b4501e 0%,#e8863a 50%,#f5c04a 100%)}
+  .welcome[data-s="2"]{background:linear-gradient(165deg,#2b3a8f 0%,#3f7fd1 55%,#5ad1c3 100%)}
   .welcome[hidden]{display:none}
-  .w-card{background:#fff; border-radius:28px; padding:26px 22px; width:100%; max-width:420px; display:flex; flex-direction:column; gap:14px; max-height:92vh; overflow:auto}
+  .w-skip{align-self:flex-end; background:rgba(255,255,255,.18); color:#fff; border:none; border-radius:999px; padding:8px 16px; font-family:var(--font-body); font-size:14px; font-weight:700; cursor:pointer; position:relative; z-index:2}
+  .w-float{position:absolute; inset:0; pointer-events:none}
+  .w-float span{position:absolute; bottom:-40px; font-size:26px; opacity:.5; animation:wfloat 9s linear infinite}
+  .w-float span:nth-child(1){left:6%; animation-delay:0s}
+  .w-float span:nth-child(2){left:20%; animation-delay:2s; font-size:32px}
+  .w-float span:nth-child(3){left:35%; animation-delay:4s}
+  .w-float span:nth-child(4){left:50%; animation-delay:1s; font-size:30px}
+  .w-float span:nth-child(5){left:64%; animation-delay:5s}
+  .w-float span:nth-child(6){left:78%; animation-delay:3s; font-size:28px}
+  .w-float span:nth-child(7){left:90%; animation-delay:6s}
+  .w-float span:nth-child(8){left:12%; animation-delay:7s}
+  @keyframes wfloat{0%{transform:translateY(0) rotate(0); opacity:0} 10%{opacity:.55} 100%{transform:translateY(-110vh) rotate(40deg); opacity:0}}
+  .w-stage{flex:1; display:flex; flex-direction:column; justify-content:center; position:relative; z-index:1; min-height:0; overflow:auto}
+  .w-slide{animation:wslide .45s ease both}
   .w-slide[hidden]{display:none}
-  .w-slide h1{margin:0 0 10px; font-size:26px; color:#142d43; line-height:1.15}
-  .w-slide p{margin:0 0 10px; font-size:16px; line-height:1.45; color:#2b3f50}
-  .w-logo{width:120px; height:auto; display:block; margin:0 auto 14px; border-radius:20px}
-  .w-slide ul{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px}
-  .w-slide li{background:#eef4f8; border-radius:14px; padding:10px 12px}
-  .w-slide li b{display:block; font-size:15px; color:#142d43}
-  .w-slide li span{font-size:13.5px; color:#2b3f50}
-  .w-q{font-weight:800 !important; margin-top:6px !important}
-  .w-choices{display:flex; flex-wrap:wrap; gap:8px}
-  .w-choices button{flex:1 1 40%; border:2px solid #bfd0da; background:#fff; color:#142d43; border-radius:14px; padding:12px 8px; font-family:var(--font-body); font-size:15px; font-weight:700; cursor:pointer}
-  .w-choices button.active{border-color:#007f83; background:#e1f5ee}
-  .w-dots{display:flex; gap:6px; justify-content:center}
-  .w-dots i{width:8px; height:8px; border-radius:50%; background:#bfd0da}
-  .w-dots i.on{background:#007f83; width:22px; border-radius:6px}
-  .w-next{border:none; background:#007f83; color:#fff; border-radius:16px; padding:15px; font-family:var(--font-body); font-size:17px; font-weight:800; cursor:pointer}
+  @keyframes wslide{from{opacity:0; transform:translateX(30px)} to{opacity:1; transform:none}}
+  .w-slide h1{margin:0 0 12px; font-size:30px; line-height:1.1; font-weight:900; text-shadow:0 2px 10px rgba(0,0,0,.2)}
+  .w-slide h1 span{color:#ffe08a}
+  .w-slide p{margin:0 0 12px; font-size:17px; line-height:1.45; color:rgba(255,255,255,.95)}
+  .w-slide p b{color:#ffe08a}
+  .w-hero{display:flex; flex-direction:column; gap:10px; margin:0 0 22px}
+  .bub{position:relative; background:#fff; color:#142d43; border-radius:20px; padding:10px 16px; max-width:82%; box-shadow:0 8px 22px rgba(0,0,0,.22); animation:bubin .6s cubic-bezier(.2,1.3,.4,1) both}
+  .bub em{display:block; font-style:normal; font-size:11px; font-weight:800; letter-spacing:.06em; opacity:.6}
+  .bub b{display:block; font-size:21px}
+  .bub i{display:inline-block; margin-top:3px; background:#e1f5ee; color:#085041; border-radius:999px; padding:2px 10px; font-size:13px; font-weight:700}
+  .bub.b1{align-self:flex-start; border-bottom-left-radius:6px; animation-delay:.1s}
+  .bub.b2{align-self:flex-end; border-bottom-right-radius:6px; background:#e8f0fb; animation-delay:.45s}
+  .bub.b3{align-self:flex-end; border-bottom-right-radius:6px; background:#fff1d6; animation-delay:.8s}
+  @keyframes bubin{from{opacity:0; transform:translateY(16px) scale(.8)} to{opacity:1; transform:none}}
+  .w-cards{display:flex; flex-direction:column; gap:11px}
+  .wc{display:flex; align-items:center; gap:14px; background:#fff; color:#142d43; border-radius:20px; padding:12px 14px; box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .wc .wi{flex:none; width:54px; height:54px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:30px}
+  .wc b{display:block; font-size:17px}
+  .wc small{display:block; font-size:13.5px; line-height:1.35; color:#44566a; margin-top:2px}
+  .wc.c1 .wi{background:#d8f3f1} .wc.c2 .wi{background:#fff1d6} .wc.c3 .wi{background:#fde9df} .wc.c4 .wi{background:#eeedfe}
+  .w-q{font-weight:800 !important; font-size:18px !important; margin:16px 0 8px !important}
+  .w-pick{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+  .w-pick button{display:flex; flex-direction:column; align-items:center; gap:2px; background:rgba(255,255,255,.18); color:#fff; border:3px solid transparent; border-radius:20px; padding:14px 4px; font-family:var(--font-body); font-size:15px; font-weight:800; cursor:pointer; min-height:92px; justify-content:center}
+  .w-pick button span{font-size:32px; line-height:1.1}
+  .w-pick button small{font-size:12px; font-weight:600; opacity:.9}
+  .w-pick button.active{background:#fff; color:#142d43; border-color:#ffe08a; transform:scale(1.04)}
+  .w-bottom{position:relative; z-index:2; display:flex; flex-direction:column; gap:14px}
+  .w-dots{display:flex; gap:7px; justify-content:center}
+  .w-dots i{width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,.4); transition:all .3s}
+  .w-dots i.on{background:#fff; width:26px; border-radius:6px}
+  .w-next{border:none; background:#fff; color:#0b5d63; border-radius:20px; padding:17px; font-family:var(--font-body); font-size:19px; font-weight:900; cursor:pointer; box-shadow:0 8px 20px rgba(0,0,0,.25)}
+  .welcome[data-s="1"] .w-next{color:#b4501e}
+  .welcome[data-s="2"] .w-next{color:#2b3a8f}
+  .w-next:active{transform:scale(.97)}
+
+  /* ===== Compatibilidad iPhone y Android ===== */
+  *{-webkit-tap-highlight-color:transparent}
+  button, a, summary, [role="button"]{touch-action:manipulation}
+  :root{--font-body:-apple-system,'SF Pro Text',system-ui,'Roboto','Segoe UI',sans-serif}
+  html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
+  input, textarea{font-size:max(16px, 1em)}
+  @supports not (background: color-mix(in srgb, red 50%, blue)){
+    .icon-btn.active{background:#cfe9e7}
+    .pron{background:#e1f5ee}
+    .quiz-opt.correct{background:#e3f4ec}
+    .quiz-opt.wrong{background:#f8e4e4}
+    .quiz-lang button.active, .g-lang button.active, .pair-btn.sel{background:#e1f5ee}
+  }
 </style>
 
 <div class="wrap">
@@ -670,7 +720,7 @@
       <button type="button" class="pillbtn gold" id="home-review"></button>
       <button type="button" class="pillbtn gold" id="home-favs"></button>
     </div>
-    <p class="sect-title">🧳 Na wyjazd — wybierz misję!<br><small style="font-weight:500;opacity:.75">Situaciones de supervivencia: elige tu misión</small></p>
+    <p class="sect-title">🧳 Na wyjazd — wybierz misję!</p>
     <div class="themes" id="home-themes"></div>
 
   </section>
@@ -705,7 +755,7 @@
       
     </details>
     <div>
-      <p class="sect-title" style="margin-bottom:8px">Spróbuj · Prueba con</p>
+      <p class="sect-title" style="margin-bottom:8px">Spróbuj</p>
       <div class="chiprow" id="examples">
         <button type="button" class="histchip" data-ex="pl" data-text="ogórek">ogórek</button>
         <button type="button" class="histchip" data-ex="pl" data-text="dzień dobry">dzień dobry</button>
@@ -847,37 +897,45 @@
     </div>
   </section>
 
-  <div id="welcome" class="welcome" hidden>
-    <div class="w-card">
+  <div id="welcome" class="welcome" data-s="0" hidden>
+    <div class="w-float" aria-hidden="true"><span>✨</span><span>💬</span><span>🌟</span><span>📖</span><span>🎧</span><span>🔥</span><span>⭐</span><span>🎉</span></div>
+    <button type="button" class="w-skip" id="w-skip">Pomiń</button>
+    <div class="w-stage">
       <div class="w-slide" data-i="0">
-        <img src="logo-cabecera.png" alt="Mówelo" class="w-logo">
-        <h1>Witaj w Mówelo! 👋</h1>
-        <p>Ucz się angielskiego i hiszpańskiego łatwo i z uśmiechem — z polską wymową zapisaną tak, jak ją czytasz.</p>
+        <div class="w-hero">
+          <div class="bub b1"><em>🇵🇱 Polski</em><b>Dzień dobry!</b></div>
+          <div class="bub b2"><em>🇬🇧 English</em><b>Good morning!</b><i>gud MORnyng</i></div>
+          <div class="bub b3"><em>🇪🇸 Español</em><b>¡Buenos días!</b><i>buenos días</i></div>
+        </div>
+        <h1>Witaj w <span>Mówelo</span>! 👋</h1>
+        <p>Ucz się angielskiego i hiszpańskiego łatwo i z uśmiechem. Przy każdym słowie zobaczysz wymowę zapisaną <b>po polsku</b> — tak, jak ją czytasz.</p>
       </div>
       <div class="w-slide" data-i="1" hidden>
         <h1>Jak to działa?</h1>
-        <ul>
-          <li><b>🔎 Słownik</b><span>Wpisz słowo i zobacz tłumaczenie z wymową.</span></li>
-          <li><b>📖 Słówka i 💬 Zdania</b><span>Gotowe lekcje od najprostszych do trudniejszych.</span></li>
-          <li><b>🎮 Quiz i gry</b><span>Ćwicz, zbieraj serię 🔥 i awansuj na kolejne poziomy.</span></li>
-          <li><b>⭐ Ulubione</b><span>Zapisuj trudne słowa i usuwaj je, gdy już umiesz.</span></li>
-        </ul>
+        <div class="w-cards">
+          <div class="wc c1"><span class="wi">🔎</span><div><b>Słownik</b><small>Wpisz słowo i zobacz tłumaczenie z wymową.</small></div></div>
+          <div class="wc c2"><span class="wi">📖</span><div><b>Słówka i zdania</b><small>Gotowe lekcje — od najprostszych do trudniejszych.</small></div></div>
+          <div class="wc c3"><span class="wi">🎮</span><div><b>Quiz i gry</b><small>Ćwicz, zbieraj serię 🔥 i awansuj na kolejne poziomy.</small></div></div>
+          <div class="wc c4"><span class="wi">⭐</span><div><b>Ulubione</b><small>Zapisuj trudne słowa i usuwaj je, gdy już umiesz.</small></div></div>
+        </div>
       </div>
       <div class="w-slide" data-i="2" hidden>
-        <h1>Dopasujmy naukę</h1>
+        <h1>Dopasujmy naukę 🎯</h1>
         <p class="w-q">Czego chcesz się uczyć?</p>
-        <div class="w-choices" id="w-lang">
-          <button type="button" data-wl="en">🇬🇧 Angielskiego</button>
-          <button type="button" data-wl="es">🇪🇸 Hiszpańskiego</button>
-          <button type="button" data-wl="en" class="active" data-both="1">Obu 🌍</button>
+        <div class="w-pick" id="w-lang">
+          <button type="button" data-wl="en"><span>🇬🇧</span>Angielskiego</button>
+          <button type="button" data-wl="es"><span>🇪🇸</span>Hiszpańskiego</button>
+          <button type="button" data-wl="en" class="active" data-both="1"><span>🌍</span>Obu</button>
         </div>
         <p class="w-q">Ile słówek dziennie?</p>
-        <div class="w-choices" id="w-goal">
-          <button type="button" data-wg="5" class="active">5 · lekko</button>
-          <button type="button" data-wg="10">10 · dobrze</button>
-          <button type="button" data-wg="20">20 · mocno</button>
+        <div class="w-pick" id="w-goal">
+          <button type="button" data-wg="5" class="active"><span>🌱</span>5<small>lekko</small></button>
+          <button type="button" data-wg="10"><span>🔥</span>10<small>dobrze</small></button>
+          <button type="button" data-wg="20"><span>🚀</span>20<small>mocno</small></button>
         </div>
       </div>
+    </div>
+    <div class="w-bottom">
       <div class="w-dots"><i class="on"></i><i></i><i></i></div>
       <button type="button" class="w-next" id="w-next">Dalej</button>
     </div>
@@ -2376,7 +2434,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
         b.className = 'theme-btn';
         b.style.background = PASTEL[ui % PASTEL.length][0];
         b.style.color = PASTEL[ui % PASTEL.length][1];
-        b.innerHTML = '<span class="ti">' + u.icon + '</span><span><b>' + escapeHtml(u.titlePl) + '</b><small>' + escapeHtml(u.titleEs) + '</small></span>';
+        b.innerHTML = '<span class="ti">' + u.icon + '</span><span><b>' + escapeHtml(u.titlePl) + '</b></span>';
         b.addEventListener('click', function(){ openTheme(u); });
         tBox.appendChild(b);
       });
@@ -2384,7 +2442,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
   }
 
   function openTheme(u){
-    document.getElementById('theme-title').textContent = u.icon + ' ' + u.titlePl + ' · ' + u.titleEs;
+    document.getElementById('theme-title').textContent = u.icon + ' ' + u.titlePl;
     var list = document.getElementById('theme-list');
     list.innerHTML = '';
     u.items.forEach(function(it, i){
@@ -2629,7 +2687,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
       var ans = [];
       area.innerHTML = '';
       area.appendChild(langBar(gameOrder));
-      area.appendChild(head('🔤 Ułóż zdanie', 'Dotykaj słów we właściwej kolejności'));
+      area.appendChild(head('🔤 Ułóż zdanie', 'Ułóż to samo zdanie ' + (qzLang === 'es' ? 'po hiszpańsku 🇪🇸' : 'po angielsku 🇬🇧') + '. Dotykaj słów po kolei — trafią do żółtego pola. Dotknij słowa w żółtym polu, żeby je cofnąć.'));
       var pr = document.createElement('div'); pr.className = 'ord-prompt'; pr.textContent = '🇵🇱 ' + it.pl; area.appendChild(pr);
       var aEl = document.createElement('div'); aEl.className = 'ord-ans'; area.appendChild(aEl);
       var tEl = document.createElement('div'); tEl.className = 'ord-tiles'; area.appendChild(tEl);
@@ -2688,6 +2746,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
     var idx = 0, wl = 'en', wg = 5;
     function show(i){
       idx = i;
+      box.setAttribute('data-s', i);
       Array.prototype.forEach.call(slides, function(sl, k){ sl.hidden = (k !== i); });
       Array.prototype.forEach.call(dots, function(d, k){ d.classList.toggle('on', k === i); });
       next.textContent = (i === slides.length - 1) ? 'Zaczynamy! 🚀' : 'Dalej';
@@ -2702,15 +2761,16 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
     }
     pickGroup('#w-lang', 'data-wl', function(v){ wl = v; });
     pickGroup('#w-goal', 'data-wg', function(v){ wg = parseInt(v, 10) || 5; });
-    next.addEventListener('click', function(){
-      if (idx < slides.length - 1){ show(idx + 1); return; }
+    function finish(){
       qzLang = wl === 'es' ? 'es' : 'en'; lsSet(QUIZ_LANG_KEY, qzLang);
       Array.prototype.forEach.call(document.querySelectorAll('#quiz-lang [data-qlang]'), function(c){ c.classList.toggle('active', c.getAttribute('data-qlang') === qzLang); });
       DAILY_GOAL = wg; lsSet('mowelo-goal-v1', wg);
       lsSet(KEY, true);
       box.hidden = true;
       renderHome();
-    });
+    }
+    next.addEventListener('click', function(){ if (idx < slides.length - 1){ show(idx + 1); return; } finish(); });
+    document.getElementById('w-skip').addEventListener('click', finish);
     show(0);
   })();
 
